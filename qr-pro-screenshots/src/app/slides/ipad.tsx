@@ -20,15 +20,17 @@ const rightPills = [
 function PillItem({ icon, label, cW }: { icon: string; label: string; cW: number }) {
   return (
     <div style={{
-      display: "flex", alignItems: "center", gap: cW * 0.015,
-      padding: `${cW * 0.016}px ${cW * 0.032}px`,
+      display: "flex", alignItems: "center", gap: cW * 0.02,
+      padding: `${cW * 0.02}px ${cW * 0.04}px`,
       borderRadius: 999,
-      background: "rgba(255,255,255,0.08)",
-      border: "1px solid rgba(255,255,255,0.18)",
-      color: "rgba(255,255,255,0.9)",
-      fontSize: cW * 0.028, fontWeight: 600, whiteSpace: "nowrap",
-      backdropFilter: "blur(8px)",
-      WebkitBackdropFilter: "blur(8px)",
+      background: "rgba(255,255,255,0.2)",
+      border: "1px solid rgba(255,255,255,0.4)",
+      color: "#ffffff",
+      fontSize: cW * 0.035, fontWeight: 700, whiteSpace: "nowrap",
+      boxShadow: "0 8px 32px rgba(0,0,0,0.3)",
+      backdropFilter: "blur(12px)",
+      WebkitBackdropFilter: "blur(12px)",
+      textShadow: "0 2px 10px rgba(0,0,0,0.5)",
     }}>
       <span>{icon}</span><span>{label}</span>
     </div>
@@ -200,8 +202,8 @@ export function makeIPadSlides(): SlideDef[] {
             {/* Left Pills */}
             <div style={{
               position: "absolute", right: `${sideGap * 100}%`,
-              top: "38%", display: "flex", flexDirection: "column",
-              gap: cW * 0.025, zIndex: 20, alignItems: "flex-end",
+              top: "35%", display: "flex", flexDirection: "column",
+              gap: cW * 0.035, zIndex: 20, alignItems: "flex-end",
             }}>
               {leftPills.map((p) => <PillItem key={p.label} {...p} cW={cW} />)}
             </div>
@@ -209,8 +211,8 @@ export function makeIPadSlides(): SlideDef[] {
             {/* Right Pills */}
             <div style={{
               position: "absolute", left: `${sideGap * 100}%`,
-              top: "38%", display: "flex", flexDirection: "column",
-              gap: cW * 0.025, zIndex: 20, alignItems: "flex-start",
+              top: "35%", display: "flex", flexDirection: "column",
+              gap: cW * 0.035, zIndex: 20, alignItems: "flex-start",
             }}>
               {rightPills.map((p) => <PillItem key={p.label} {...p} cW={cW} />)}
             </div>
@@ -222,28 +224,28 @@ export function makeIPadSlides(): SlideDef[] {
             }}>
               {/* Bubble */}
               <div style={{
-                background: "rgba(255,255,255,0.10)",
-                border: "1px solid rgba(255,255,255,0.22)",
-                borderRadius: cW * 0.025,
-                padding: `${cW * 0.02}px ${cW * 0.05}px`,
-                boxShadow: "0 4px 24px rgba(100,100,255,0.25)",
-                backdropFilter: "blur(12px)",
-                WebkitBackdropFilter: "blur(12px)",
+                background: "rgba(255,255,255,0.20)",
+                border: "1px solid rgba(255,255,255,0.4)",
+                borderRadius: cW * 0.03,
+                padding: `${cW * 0.025}px ${cW * 0.06}px`,
+                boxShadow: "0 8px 32px rgba(100,100,255,0.4)",
+                backdropFilter: "blur(16px)",
+                WebkitBackdropFilter: "blur(16px)",
                 textAlign: "center",
               }}>
-                <div style={{ fontSize: cW * 0.026, fontWeight: 700, color: "#fff", whiteSpace: "nowrap" }}>
+                <div style={{ fontSize: cW * 0.035, fontWeight: 800, color: "#fff", whiteSpace: "nowrap", textShadow: "0 2px 10px rgba(0,0,0,0.4)" }}>
                   ✨ Preview instantly
                 </div>
-                <div style={{ fontSize: cW * 0.022, color: "rgba(255,255,255,0.55)", marginTop: 4 }}>
+                <div style={{ fontSize: cW * 0.028, color: "rgba(255,255,255,0.9)", marginTop: cW * 0.01, fontWeight: 500 }}>
                   15+ code types
                 </div>
               </div>
               {/* Arrow */}
               <div style={{
                 width: 0, height: 0, margin: "0 auto",
-                borderLeft: `${cW * 0.018}px solid transparent`,
-                borderRight: `${cW * 0.018}px solid transparent`,
-                borderTop: `${cW * 0.022}px solid rgba(255,255,255,0.22)`,
+                borderLeft: `${cW * 0.025}px solid transparent`,
+                borderRight: `${cW * 0.025}px solid transparent`,
+                borderTop: `${cW * 0.03}px solid rgba(255,255,255,0.4)`,
               }} />
             </div>
 
