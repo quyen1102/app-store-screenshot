@@ -66,63 +66,70 @@ export function makeSlides(): SlideDef[] {
     {
       id: "formats",
       component: ({ cW, cH }) => {
-        // Card sizes proportional to canvas
-        const cardSm = cW * 0.26;
-        const cardLg = cW * 0.32;
-        const barcodeW = cW * 0.42;
-        const barcodeH = cW * 0.10;
-        const svgSm = cW * 0.14;
-        const pdfW = cW * 0.38;
-        const pdfH = cW * 0.08;
+        const barcodeW = cW * 0.45;
+        const barcodeH = cW * 0.12;
+        const svgLg = cW * 0.35;
+        const svgMd = cW * 0.16;
+        
         return (
-          <div style={{ width: "100%", height: "100%", position: "relative", background: BG_DARK, overflow: "hidden", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-start" }}>
-            <div style={{ position: "absolute", inset: 0, background: GLOW(0.20) }} />
+          <div style={{ width: "100%", height: "100%", position: "relative", background: BG_DARK, overflow: "hidden", display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <div style={{ position: "absolute", inset: 0, background: GLOW(0.25) }} />
             <Bolt size={cW * 0.35} style={{ position: "absolute", top: "-2%", right: "-8%", opacity: 0.7 }} />
+            
             {/* Header */}
-            <div style={{ position: "relative", zIndex: 10, textAlign: "center", marginTop: cH * 0.06, marginBottom: cH * 0.035 }}>
-              <div style={{ fontSize: cW * 0.025, fontWeight: 700, letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(255,255,255,0.45)", marginBottom: cW * 0.02 }}>Popular Formats</div>
-              <div style={{ fontSize: cW * 0.085, fontWeight: 800, color: "#fff", lineHeight: 1.05 }}>Every Code.<br />Supported.</div>
+            <div style={{ position: "relative", zIndex: 10, textAlign: "center", marginTop: cH * 0.06, marginBottom: cH * 0.05 }}>
+              <div style={{ fontSize: cW * 0.03, fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(255,255,255,0.45)", marginBottom: cW * 0.02 }}>Ultimate Compatibility</div>
+              <div style={{ fontSize: cW * 0.085, fontWeight: 800, color: "#fff", lineHeight: 1.1 }}>Every Format.<br />Supported.</div>
             </div>
-            {/* Grid */}
-            <div style={{ position: "relative", zIndex: 10, width: "92%", display: "flex", flexDirection: "column", gap: cW * 0.025 }}>
-              {/* Row 1: QR Code (large) + Aztec + Data Matrix */}
-              <div style={{ display: "flex", gap: cW * 0.025, alignItems: "stretch" }}>
-                <FormatCard label="QR Code" cardW={cardLg * 1.1} cardH={cardLg * 1.1} cW={cW}>
-                  <QRCodeSVG size={svgSm * 1.5} color="#fff" />
-                </FormatCard>
-                <div style={{ display: "flex", flexDirection: "column", gap: cW * 0.025, flex: 1 }}>
-                  <FormatCard label="Aztec" cardW={cardSm} cardH={cardSm} cW={cW}>
-                    <AztecSVG size={svgSm} color="#fff" />
-                  </FormatCard>
-                  <FormatCard label="Data Matrix" cardW={cardSm} cardH={cardSm} cW={cW}>
-                    <DataMatrixSVG size={svgSm} color="#fff" />
-                  </FormatCard>
-                </div>
-                <div style={{ display: "flex", flexDirection: "column", gap: cW * 0.025, flex: 1 }}>
-                  <FormatCard label="PDF-417" cardW={cardSm * 1.1} cardH={cardSm} cW={cW}>
-                    <PDF417SVG width={pdfW * 0.7} height={pdfH * 1.2} color="#fff" />
-                  </FormatCard>
-                  <FormatCard label="Code-39" cardW={cardSm * 1.1} cardH={cardSm} cW={cW}>
-                    <BarcodeSVG width={barcodeW * 0.62} height={barcodeH * 1.1} color="#fff" showText={false} />
-                  </FormatCard>
-                </div>
-              </div>
-              {/* Row 2: Code-128 + EAN-8 + UPC-E + and more */}
-              <div style={{ display: "flex", gap: cW * 0.025, alignItems: "center" }}>
-                <FormatCard label="Code-128" cardW={cW * 0.42} cardH={cW * 0.18} cW={cW}>
-                  <BarcodeSVG width={barcodeW * 0.8} height={barcodeH} color="#fff" accentColors={["#6688ff", "#fff", "#ff4466"]} showText={false} />
-                </FormatCard>
-                <FormatCard label="EAN-8" cardW={cW * 0.22} cardH={cW * 0.18} cW={cW}>
-                  <BarcodeSVG width={barcodeW * 0.38} height={barcodeH} color="#fff" showText={false} />
-                </FormatCard>
-                <FormatCard label="UPC-E" cardW={cW * 0.22} cardH={cW * 0.18} cW={cW}>
-                  <BarcodeSVG width={barcodeW * 0.38} height={barcodeH} color="#fff" showText={false} />
+
+            {/* Dynamic Floating Layout */}
+            <div style={{ position: "relative", zIndex: 10, width: "100%", height: cH * 0.5 }}>
+              {/* QR Code - Center */}
+              <div style={{ position: "absolute", top: "25%", left: "50%", transform: "translate(-50%, -50%) rotate(-4deg)", zIndex: 5 }}>
+                <FormatCard label="QR Code" cardW={cW * 0.5} cardH={cW * 0.52} cW={cW}>
+                  <QRCodeSVG size={svgLg} color="#fff" />
                 </FormatCard>
               </div>
-              {/* and more text */}
-              <div style={{ textAlign: "right", color: "rgba(255,255,255,0.5)", fontSize: cW * 0.032, fontWeight: 700, paddingRight: cW * 0.01, fontStyle: "italic" }}>
-                … and more
+
+              {/* PDF-417 - Top Right */}
+              <div style={{ position: "absolute", top: "5%", right: "2%", transform: "rotate(8deg)", zIndex: 3 }}>
+                <FormatCard label="PDF-417" cardW={cW * 0.4} cardH={cW * 0.25} cW={cW}>
+                  <PDF417SVG width={cW * 0.32} height={cW * 0.08} color="#fff" />
+                </FormatCard>
               </div>
+
+              {/* Code-128 - Top Left */}
+              <div style={{ position: "absolute", top: "10%", left: "-2%", transform: "rotate(-12deg)", zIndex: 2 }}>
+                <FormatCard label="Code-128" cardW={cW * 0.38} cardH={cW * 0.22} cW={cW}>
+                  <BarcodeSVG width={cW * 0.28} height={cW * 0.07} color="#fff" showText={false} type="code128" text="C128-FORMAT" />
+                </FormatCard>
+              </div>
+
+              {/* Aztec - Bottom Right */}
+              <div style={{ position: "absolute", top: "55%", right: "8%", transform: "rotate(-6deg)", zIndex: 6 }}>
+                <FormatCard label="Aztec" cardW={cW * 0.28} cardH={cW * 0.28} cW={cW}>
+                  <AztecSVG size={svgMd} color="#fff" />
+                </FormatCard>
+              </div>
+
+              {/* Data Matrix - Bottom Left */}
+              <div style={{ position: "absolute", top: "45%", left: "6%", transform: "rotate(10deg)", zIndex: 4 }}>
+                <FormatCard label="Data Matrix" cardW={cW * 0.28} cardH={cW * 0.28} cW={cW}>
+                  <DataMatrixSVG size={svgMd} color="#fff" />
+                </FormatCard>
+              </div>
+
+              {/* EAN-13 - Bottom Center */}
+              <div style={{ position: "absolute", top: "68%", left: "50%", transform: "translate(-50%, 0) rotate(2deg)", zIndex: 7 }}>
+                <FormatCard label="EAN-13" cardW={cW * 0.45} cardH={cW * 0.2} cW={cW}>
+                  <BarcodeSVG width={barcodeW * 0.8} height={barcodeH * 0.7} color="#fff" showText={false} type="ean13" text="1234567890128" />
+                </FormatCard>
+              </div>
+            </div>
+
+            {/* Hint text */}
+            <div style={{ position: "absolute", bottom: cH * 0.2, textAlign: "center", color: "rgba(255,255,255,0.4)", fontSize: cW * 0.035, fontWeight: 600, fontStyle: "italic", zIndex: 1 }}>
+              and dozens more...
             </div>
           </div>
         );

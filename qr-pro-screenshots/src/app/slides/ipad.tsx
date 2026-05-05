@@ -5,37 +5,15 @@ import { Bolt } from "../components/Bolt";
 import { Caption } from "../components/Caption";
 import { QRCodeSVG, BarcodeSVG, DataMatrixSVG, PDF417SVG, AztecSVG, FormatCard } from "../lib/barcode-svg";
 
-const leftPills  = [
-  { icon: "📶", label: "WiFi QR" },
-  { icon: "👤", label: "vCard" },
-  { icon: "✏️",  label: "Text" },
-];
-
-const rightPills = [
+/** QR type chips shown inside the dark callout card on the qr-create slide */
+const QR_TYPES = [
   { icon: "🔗", label: "URL" },
   { icon: "📧", label: "Email" },
   { icon: "📞", label: "Phone" },
+  { icon: "📶", label: "WiFi" },
+  { icon: "👤", label: "vCard" },
+  { icon: "✏️", label: "Text" },
 ];
-
-function PillItem({ icon, label, cW }: { icon: string; label: string; cW: number }) {
-  return (
-    <div style={{
-      display: "flex", alignItems: "center", gap: cW * 0.02,
-      padding: `${cW * 0.02}px ${cW * 0.04}px`,
-      borderRadius: 999,
-      background: "rgba(255,255,255,0.2)",
-      border: "1px solid rgba(255,255,255,0.4)",
-      color: "#ffffff",
-      fontSize: cW * 0.035, fontWeight: 700, whiteSpace: "nowrap",
-      boxShadow: "0 8px 32px rgba(0,0,0,0.3)",
-      backdropFilter: "blur(12px)",
-      WebkitBackdropFilter: "blur(12px)",
-      textShadow: "0 2px 10px rgba(0,0,0,0.5)",
-    }}>
-      <span>{icon}</span><span>{label}</span>
-    </div>
-  );
-}
 
 export function makeIPadSlides(): SlideDef[] {
   return [
@@ -190,63 +168,83 @@ export function makeIPadSlides(): SlideDef[] {
       id: "qr-create",
       component: ({ cW, cH }) => {
         const fw = ipadW(cW, cH) * 100;
-        const ipadHalf = ipadW(cW, cH) / 2;
-        const sideGap = 0.5 - ipadHalf - 0.02;
 
         return (
           <div style={{ width: "100%", height: "100%", position: "relative", background: BG_DARK, overflow: "hidden" }}>
             <div style={{ position: "absolute", inset: 0, background: GLOW(0.22) }} />
             <Bolt size={cW * 0.4} style={{ position: "absolute", top: "5%", left: "-8%", opacity: 0.85 }} />
             <Caption cW={cW} label="Create QR" headline={<>Make Your<br />Own QR<br />Code.</>} />
-            
-            {/* Left Pills */}
-            <div style={{
-              position: "absolute", right: `${sideGap * 100}%`,
-              top: "35%", display: "flex", flexDirection: "column",
-              gap: cW * 0.035, zIndex: 20, alignItems: "flex-end",
-            }}>
-              {leftPills.map((p) => <PillItem key={p.label} {...p} cW={cW} />)}
-            </div>
 
-            {/* Right Pills */}
+            {/* ── Dark callout card: high contrast against white iPad screen ── */}
             <div style={{
-              position: "absolute", left: `${sideGap * 100}%`,
-              top: "35%", display: "flex", flexDirection: "column",
-              gap: cW * 0.035, zIndex: 20, alignItems: "flex-start",
+              position: "absolute",
+              bottom: cH * 0.03,
+              left: "50%",
+              transform: "translateX(-50%)",
+              zIndex: 20,
+              width: `${fw * 0.78}%`,
+              background: "rgba(10, 10, 18, 0.92)",
+              border: "1px solid rgba(255,255,255,0.10)",
+              borderRadius: cW * 0.04,
+              padding: `${cW * 0.035}px ${cW * 0.045}px`,
+              boxShadow: "0 20px 60px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.06) inset",
+              backdropFilter: "blur(20px)",
+              WebkitBackdropFilter: "blur(20px)",
             }}>
-              {rightPills.map((p) => <PillItem key={p.label} {...p} cW={cW} />)}
-            </div>
-
-            {/* Callout Bubble */}
-            <div style={{
-              position: "absolute", bottom: cH * 0.28,
-              left: "50%", transform: "translateX(-50%)", zIndex: 20,
-            }}>
-              {/* Bubble */}
-              <div style={{
-                background: "rgba(255,255,255,0.20)",
-                border: "1px solid rgba(255,255,255,0.4)",
-                borderRadius: cW * 0.03,
-                padding: `${cW * 0.025}px ${cW * 0.06}px`,
-                boxShadow: "0 8px 32px rgba(100,100,255,0.4)",
-                backdropFilter: "blur(16px)",
-                WebkitBackdropFilter: "blur(16px)",
-                textAlign: "center",
-              }}>
-                <div style={{ fontSize: cW * 0.035, fontWeight: 800, color: "#fff", whiteSpace: "nowrap", textShadow: "0 2px 10px rgba(0,0,0,0.4)" }}>
-                  ✨ Preview instantly
+              {/* Header row */}
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: cW * 0.025 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: cW * 0.018 }}>
+                  <span style={{ fontSize: cW * 0.04 }}>✨</span>
+                  <span style={{ fontSize: cW * 0.034, fontWeight: 800, color: "#ffffff", letterSpacing: "-0.01em" }}>
+                    15+ QR Types
+                  </span>
                 </div>
-                <div style={{ fontSize: cW * 0.028, color: "rgba(255,255,255,0.9)", marginTop: cW * 0.01, fontWeight: 500 }}>
-                  15+ code types
+                <div style={{
+                  fontSize: cW * 0.022, fontWeight: 700,
+                  color: "#a78bfa",
+                  background: "rgba(167,139,250,0.12)",
+                  border: "1px solid rgba(167,139,250,0.3)",
+                  borderRadius: 999,
+                  padding: `${cW * 0.008}px ${cW * 0.022}px`,
+                  letterSpacing: "0.04em",
+                  textTransform: "uppercase",
+                }}>
+                  Preview instantly
                 </div>
               </div>
-              {/* Arrow */}
-              <div style={{
-                width: 0, height: 0, margin: "0 auto",
-                borderLeft: `${cW * 0.025}px solid transparent`,
-                borderRight: `${cW * 0.025}px solid transparent`,
-                borderTop: `${cW * 0.03}px solid rgba(255,255,255,0.4)`,
-              }} />
+
+              {/* Chip grid */}
+              <div style={{ display: "flex", flexWrap: "wrap", gap: cW * 0.018 }}>
+                {QR_TYPES.map(({ icon, label }) => (
+                  <div key={label} style={{
+                    display: "flex", alignItems: "center", gap: cW * 0.012,
+                    padding: `${cW * 0.012}px ${cW * 0.026}px`,
+                    borderRadius: 999,
+                    background: "rgba(255,255,255,0.07)",
+                    border: "1px solid rgba(255,255,255,0.12)",
+                    fontSize: cW * 0.026,
+                    fontWeight: 600,
+                    color: "rgba(255,255,255,0.8)",
+                    whiteSpace: "nowrap",
+                  }}>
+                    <span style={{ fontSize: cW * 0.028 }}>{icon}</span>
+                    <span>{label}</span>
+                  </div>
+                ))}
+                {/* "and more" trailing chip */}
+                <div style={{
+                  display: "flex", alignItems: "center",
+                  padding: `${cW * 0.012}px ${cW * 0.026}px`,
+                  borderRadius: 999,
+                  background: "rgba(167,139,250,0.10)",
+                  border: "1px solid rgba(167,139,250,0.25)",
+                  fontSize: cW * 0.026, fontWeight: 600,
+                  color: "rgba(167,139,250,0.9)",
+                  whiteSpace: "nowrap",
+                }}>
+                  + more
+                </div>
+              </div>
             </div>
 
             <IPad src={img("/screenshots/en/ipad/qr-create.png")} alt="Create QR" style={{

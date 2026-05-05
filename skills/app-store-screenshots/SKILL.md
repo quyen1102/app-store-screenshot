@@ -412,7 +412,7 @@ type Orientation = "portrait" | "landscape";
 ### Frame Aspect Ratios
 
 ```typescript
-const MK_RATIO   = 1022 / 2082; // iPhone mockup (width/height)
+const MK_RATIO   = 1030 / 2108; // iPhone mockup (width/height)
 const TAB_P_RATIO = 0.667;       // tablet portrait frame (5:8 screen)
 const TAB_L_RATIO = 1.5;         // tablet landscape frame (8:5 screen)
 const IPAD_RATIO  = 0.770;       // iPad frame (770/1000)
@@ -468,13 +468,13 @@ Each screenshot is designed at full resolution. Two copies exist:
 The included `mockup.png` has these pre-measured values:
 
 ```typescript
-const MK_W = 1022; const MK_H = 2082;
-const SC_L  = (52   / MK_W) * 100;  // screen left %
-const SC_T  = (46   / MK_H) * 100;  // screen top %
-const SC_W  = (918  / MK_W) * 100;  // screen width %
-const SC_H  = (1990 / MK_H) * 100;  // screen height %
-const SC_RX = (126  / 918)  * 100;  // border-radius x %
-const SC_RY = (126  / 1990) * 100;  // border-radius y %
+const MK_W = 1030; const MK_H = 2108;
+const SC_L  = (55   / MK_W) * 100;  // screen left %
+const SC_T  = (54   / MK_H) * 100;  // screen top %
+const SC_W  = (919  / MK_W) * 100;  // screen width %
+const SC_H  = (2000 / MK_H) * 100;  // screen height %
+const SC_RX = (136  / 919)  * 100;  // border-radius x %
+const SC_RY = (136  / 2000) * 100;  // border-radius y %
 ```
 
 ```tsx
