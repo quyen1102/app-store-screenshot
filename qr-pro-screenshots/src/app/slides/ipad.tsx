@@ -5,6 +5,36 @@ import { Bolt } from "../components/Bolt";
 import { Caption } from "../components/Caption";
 import { QRCodeSVG, BarcodeSVG, DataMatrixSVG, PDF417SVG, AztecSVG, FormatCard } from "../lib/barcode-svg";
 
+const leftPills  = [
+  { icon: "📶", label: "WiFi QR" },
+  { icon: "👤", label: "vCard" },
+  { icon: "✏️",  label: "Text" },
+];
+
+const rightPills = [
+  { icon: "🔗", label: "URL" },
+  { icon: "📧", label: "Email" },
+  { icon: "📞", label: "Phone" },
+];
+
+function PillItem({ icon, label, cW }: { icon: string; label: string; cW: number }) {
+  return (
+    <div style={{
+      display: "flex", alignItems: "center", gap: cW * 0.015,
+      padding: `${cW * 0.016}px ${cW * 0.032}px`,
+      borderRadius: 999,
+      background: "rgba(255,255,255,0.08)",
+      border: "1px solid rgba(255,255,255,0.18)",
+      color: "rgba(255,255,255,0.9)",
+      fontSize: cW * 0.028, fontWeight: 600, whiteSpace: "nowrap",
+      backdropFilter: "blur(8px)",
+      WebkitBackdropFilter: "blur(8px)",
+    }}>
+      <span>{icon}</span><span>{label}</span>
+    </div>
+  );
+}
+
 export function makeIPadSlides(): SlideDef[] {
   return [
     // 1 – Hero
@@ -66,62 +96,70 @@ export function makeIPadSlides(): SlideDef[] {
     {
       id: "formats",
       component: ({ cW, cH }) => {
-        // iPad has wider canvas — use larger cards
-        const cardSm = cW * 0.20;
-        const cardLg = cW * 0.26;
-        const barcodeW = cW * 0.36;
-        const barcodeH = cW * 0.075;
-        const svgSm = cW * 0.11;
-        const pdfW = cW * 0.30;
-        const pdfH = cW * 0.06;
+        const barcodeW = cW * 0.35;
+        const barcodeH = cW * 0.08;
+        const svgLg = cW * 0.28;
+        const svgMd = cW * 0.12;
+        
         return (
-          <div style={{ width: "100%", height: "100%", position: "relative", background: BG_DARK, overflow: "hidden", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-start" }}>
-            <div style={{ position: "absolute", inset: 0, background: GLOW(0.20) }} />
-            <Bolt size={cW * 0.28} style={{ position: "absolute", top: "-2%", right: "-5%", opacity: 0.7 }} />
+          <div style={{ width: "100%", height: "100%", position: "relative", background: BG_DARK, overflow: "hidden", display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <div style={{ position: "absolute", inset: 0, background: GLOW(0.25) }} />
+            <Bolt size={cW * 0.25} style={{ position: "absolute", top: "-2%", right: "-5%", opacity: 0.7 }} />
+            
             {/* Header */}
-            <div style={{ position: "relative", zIndex: 10, textAlign: "center", marginTop: cH * 0.06, marginBottom: cH * 0.035 }}>
-              <div style={{ fontSize: cW * 0.020, fontWeight: 700, letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(255,255,255,0.45)", marginBottom: cW * 0.015 }}>Popular Formats</div>
-              <div style={{ fontSize: cW * 0.070, fontWeight: 800, color: "#fff", lineHeight: 1.05 }}>Every Code.<br />Supported.</div>
+            <div style={{ position: "relative", zIndex: 10, textAlign: "center", marginTop: cH * 0.06, marginBottom: cH * 0.05 }}>
+              <div style={{ fontSize: cW * 0.025, fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(255,255,255,0.45)", marginBottom: cW * 0.015 }}>Ultimate Compatibility</div>
+              <div style={{ fontSize: cW * 0.075, fontWeight: 800, color: "#fff", lineHeight: 1.1 }}>Every Format.<br />Supported.</div>
             </div>
-            {/* Grid — 4 columns for iPad wide canvas */}
-            <div style={{ position: "relative", zIndex: 10, width: "90%", display: "flex", flexDirection: "column", gap: cW * 0.020 }}>
-              {/* Row 1: QR Code (large) + Aztec + Data Matrix + PDF-417 + Code-39 */}
-              <div style={{ display: "flex", gap: cW * 0.020, alignItems: "stretch" }}>
-                <FormatCard label="QR Code" cardW={cardLg * 1.2} cardH={cardLg * 1.2} cW={cW}>
-                  <QRCodeSVG size={svgSm * 1.6} color="#fff" />
+
+            {/* Dynamic Floating Layout */}
+            <div style={{ position: "relative", zIndex: 10, width: "100%", height: cH * 0.55 }}>
+              {/* QR Code - Center */}
+              <div style={{ position: "absolute", top: "25%", left: "50%", transform: "translate(-50%, -50%) rotate(-4deg)", zIndex: 5 }}>
+                <FormatCard label="QR Code" cardW={cW * 0.4} cardH={cW * 0.42} cW={cW}>
+                  <QRCodeSVG size={svgLg} color="#fff" />
                 </FormatCard>
-                <div style={{ display: "flex", flexDirection: "column", gap: cW * 0.020, flex: 1 }}>
-                  <FormatCard label="Aztec" cardW={cardSm} cardH={cardSm} cW={cW}>
-                    <AztecSVG size={svgSm} color="#fff" />
-                  </FormatCard>
-                  <FormatCard label="Data Matrix" cardW={cardSm} cardH={cardSm} cW={cW}>
-                    <DataMatrixSVG size={svgSm} color="#fff" />
-                  </FormatCard>
-                </div>
-                <div style={{ display: "flex", flexDirection: "column", gap: cW * 0.020, flex: 1 }}>
-                  <FormatCard label="PDF-417" cardW={cardSm * 1.3} cardH={cardSm} cW={cW}>
-                    <PDF417SVG width={pdfW * 0.75} height={pdfH * 1.2} color="#fff" />
-                  </FormatCard>
-                  <FormatCard label="Code-39" cardW={cardSm * 1.3} cardH={cardSm} cW={cW}>
-                    <BarcodeSVG width={barcodeW * 0.65} height={barcodeH * 1.1} color="#fff" showText={false} />
-                  </FormatCard>
-                </div>
               </div>
-              {/* Row 2: Code-128 + EAN-8 + UPC-E + and more */}
-              <div style={{ display: "flex", gap: cW * 0.020, alignItems: "center" }}>
-                <FormatCard label="Code-128" cardW={cW * 0.38} cardH={cW * 0.14} cW={cW}>
-                  <BarcodeSVG width={barcodeW * 0.85} height={barcodeH} color="#fff" accentColors={["#6688ff", "#fff", "#ff4466"]} showText={false} />
+
+              {/* PDF-417 - Top Right */}
+              <div style={{ position: "absolute", top: "5%", right: "8%", transform: "rotate(8deg)", zIndex: 3 }}>
+                <FormatCard label="PDF-417" cardW={cW * 0.32} cardH={cW * 0.2} cW={cW}>
+                  <PDF417SVG width={cW * 0.26} height={cW * 0.06} color="#fff" />
                 </FormatCard>
-                <FormatCard label="EAN-8" cardW={cW * 0.18} cardH={cW * 0.14} cW={cW}>
-                  <BarcodeSVG width={barcodeW * 0.40} height={barcodeH} color="#fff" showText={false} />
-                </FormatCard>
-                <FormatCard label="UPC-E" cardW={cW * 0.18} cardH={cW * 0.14} cW={cW}>
-                  <BarcodeSVG width={barcodeW * 0.40} height={barcodeH} color="#fff" showText={false} />
-                </FormatCard>
-                <div style={{ flex: 1, textAlign: "right", color: "rgba(255,255,255,0.5)", fontSize: cW * 0.026, fontWeight: 700, fontStyle: "italic" }}>
-                  … and more
-                </div>
               </div>
+
+              {/* Code-128 - Top Left */}
+              <div style={{ position: "absolute", top: "10%", left: "4%", transform: "rotate(-12deg)", zIndex: 2 }}>
+                <FormatCard label="Code-128" cardW={cW * 0.3} cardH={cW * 0.18} cW={cW}>
+                  <BarcodeSVG width={cW * 0.22} height={cW * 0.06} color="#fff" showText={false} type="code128" text="C128-FORMAT" />
+                </FormatCard>
+              </div>
+
+              {/* Aztec - Bottom Right */}
+              <div style={{ position: "absolute", top: "55%", right: "12%", transform: "rotate(-6deg)", zIndex: 6 }}>
+                <FormatCard label="Aztec" cardW={cW * 0.22} cardH={cW * 0.22} cW={cW}>
+                  <AztecSVG size={svgMd} color="#fff" />
+                </FormatCard>
+              </div>
+
+              {/* Data Matrix - Bottom Left */}
+              <div style={{ position: "absolute", top: "45%", left: "10%", transform: "rotate(10deg)", zIndex: 4 }}>
+                <FormatCard label="Data Matrix" cardW={cW * 0.22} cardH={cW * 0.22} cW={cW}>
+                  <DataMatrixSVG size={svgMd} color="#fff" />
+                </FormatCard>
+              </div>
+
+              {/* EAN-13 - Bottom Center */}
+              <div style={{ position: "absolute", top: "68%", left: "50%", transform: "translate(-50%, 0) rotate(2deg)", zIndex: 7 }}>
+                <FormatCard label="EAN-13" cardW={cW * 0.35} cardH={cW * 0.16} cW={cW}>
+                  <BarcodeSVG width={barcodeW * 0.8} height={barcodeH * 0.7} color="#fff" showText={false} type="ean13" text="1234567890128" />
+                </FormatCard>
+              </div>
+            </div>
+
+            {/* Hint text */}
+            <div style={{ position: "absolute", bottom: cH * 0.2, textAlign: "center", color: "rgba(255,255,255,0.4)", fontSize: cW * 0.025, fontWeight: 600, fontStyle: "italic", zIndex: 1 }}>
+              and dozens more...
             </div>
           </div>
         );
@@ -145,19 +183,74 @@ export function makeIPadSlides(): SlideDef[] {
         );
       },
     },
-    // 5 – Create QR Code
+    // 6 – Create QR Code
     {
       id: "qr-create",
       component: ({ cW, cH }) => {
         const fw = ipadW(cW, cH) * 100;
+        const ipadHalf = ipadW(cW, cH) / 2;
+        const sideGap = 0.5 - ipadHalf - 0.02;
+
         return (
           <div style={{ width: "100%", height: "100%", position: "relative", background: BG_DARK, overflow: "hidden" }}>
             <div style={{ position: "absolute", inset: 0, background: GLOW(0.22) }} />
             <Bolt size={cW * 0.4} style={{ position: "absolute", top: "5%", left: "-8%", opacity: 0.85 }} />
             <Caption cW={cW} label="Create QR" headline={<>Make Your<br />Own QR<br />Code.</>} />
+            
+            {/* Left Pills */}
+            <div style={{
+              position: "absolute", right: `${sideGap * 100}%`,
+              top: "38%", display: "flex", flexDirection: "column",
+              gap: cW * 0.025, zIndex: 20, alignItems: "flex-end",
+            }}>
+              {leftPills.map((p) => <PillItem key={p.label} {...p} cW={cW} />)}
+            </div>
+
+            {/* Right Pills */}
+            <div style={{
+              position: "absolute", left: `${sideGap * 100}%`,
+              top: "38%", display: "flex", flexDirection: "column",
+              gap: cW * 0.025, zIndex: 20, alignItems: "flex-start",
+            }}>
+              {rightPills.map((p) => <PillItem key={p.label} {...p} cW={cW} />)}
+            </div>
+
+            {/* Callout Bubble */}
+            <div style={{
+              position: "absolute", bottom: cH * 0.28,
+              left: "50%", transform: "translateX(-50%)", zIndex: 20,
+            }}>
+              {/* Bubble */}
+              <div style={{
+                background: "rgba(255,255,255,0.10)",
+                border: "1px solid rgba(255,255,255,0.22)",
+                borderRadius: cW * 0.025,
+                padding: `${cW * 0.02}px ${cW * 0.05}px`,
+                boxShadow: "0 4px 24px rgba(100,100,255,0.25)",
+                backdropFilter: "blur(12px)",
+                WebkitBackdropFilter: "blur(12px)",
+                textAlign: "center",
+              }}>
+                <div style={{ fontSize: cW * 0.026, fontWeight: 700, color: "#fff", whiteSpace: "nowrap" }}>
+                  ✨ Preview instantly
+                </div>
+                <div style={{ fontSize: cW * 0.022, color: "rgba(255,255,255,0.55)", marginTop: 4 }}>
+                  15+ code types
+                </div>
+              </div>
+              {/* Arrow */}
+              <div style={{
+                width: 0, height: 0, margin: "0 auto",
+                borderLeft: `${cW * 0.018}px solid transparent`,
+                borderRight: `${cW * 0.018}px solid transparent`,
+                borderTop: `${cW * 0.022}px solid rgba(255,255,255,0.22)`,
+              }} />
+            </div>
+
             <IPad src={img("/screenshots/en/ipad/qr-create.png")} alt="Create QR" style={{
               position: "absolute", bottom: 0, left: "50%",
               width: `${fw}%`, transform: "translateX(-50%) translateY(0%)",
+              zIndex: 10,
             }} />
           </div>
         );
@@ -173,7 +266,7 @@ export function makeIPadSlides(): SlideDef[] {
             <div style={{ position: "absolute", inset: 0, background: GLOW(0.20) }} />
             <Bolt size={cW * 0.32} style={{ position: "absolute", top: "8%", right: "-5%", opacity: 0.75 }} />
             <Caption cW={cW} label="WiFi QR" headline={<>Scan to<br />Connect<br />WiFi.</>} />
-            <IPad src={img("/screenshots/en/ipad/web.png")} alt="WiFi" style={{
+            <IPad src={img("/screenshots/en/ipad/wifi.png")} alt="WiFi" style={{
               position: "absolute", bottom: 0, left: "50%",
               width: `${fw}%`, transform: "translateX(-50%) translateY(0%)",
             }} />
@@ -191,7 +284,7 @@ export function makeIPadSlides(): SlideDef[] {
             <div style={{ position: "absolute", inset: 0, background: GLOW(0.24) }} />
             <Bolt size={cW * 0.42} style={{ position: "absolute", top: "3%", left: "-6%", opacity: 0.9 }} />
             <Caption cW={cW} label="Web Links" headline={<>Open Sites<br />in One<br />Tap.</>} />
-            <IPad src={img("/screenshots/en/ipad/qr-create.png")} alt="Web" style={{
+            <IPad src={img("/screenshots/en/ipad/web.png")} alt="Web" style={{
               position: "absolute", bottom: 0, left: "50%",
               width: `${fw}%`, transform: "translateX(-50%) translateY(0%)",
             }} />
@@ -203,21 +296,15 @@ export function makeIPadSlides(): SlideDef[] {
     {
       id: "scan-result",
       component: ({ cW, cH }) => {
-        const fw = ipadW(cW, cH, 0.7) * 100;
-        const fw2 = ipadW(cW, cH, 0.6) * 100;
+        const fw = ipadW(cW, cH) * 100;
         return (
           <div style={{ width: "100%", height: "100%", position: "relative", background: BG_LIGHT, overflow: "hidden" }}>
             <div style={{ position: "absolute", inset: 0, background: GLOW(0.18) }} />
             <Bolt size={cW * 0.3} style={{ position: "absolute", top: "12%", right: "0%", opacity: 0.6 }} />
             <Caption cW={cW} label="Smart Results" headline={<>See What<br />Each Code<br />Means.</>} />
-            <IPad src={img("/screenshots/en/ipad/wifi.png")} alt="back" style={{
-              position: "absolute", bottom: 0, left: "-8%",
-              width: `${fw2}%`, transform: "rotate(-5deg) translateY(-2%)",
-              opacity: 0.55,
-            }} />
-            <IPad src={img("/screenshots/en/ipad/barcode.png")} alt="Result" style={{
-              position: "absolute", bottom: 0, right: "-4%",
-              width: `${fw}%`, transform: "translateY(0%)",
+            <IPad src={img("/screenshots/en/ipad/scan-result.png")} alt="Scan Result" style={{
+              position: "absolute", bottom: 0, left: "50%",
+              width: `${fw}%`, transform: "translateX(-50%) translateY(0%)",
             }} />
           </div>
         );
