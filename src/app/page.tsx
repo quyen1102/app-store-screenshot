@@ -1084,6 +1084,7 @@ function FeatureCanvas({ slide, index }: { slide: FeatureSlide; index: number })
           top: 46,
           width: 438,
           color: dark ? theme.white : theme.ink,
+          textAlign: "left",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 24 }}>
@@ -1099,16 +1100,7 @@ function FeatureCanvas({ slide, index }: { slide: FeatureSlide; index: number })
             >
               {slide.eyebrow}
             </div>
-            <div
-              style={{
-                marginTop: 7,
-                color: dark ? "rgba(255,255,255,0.62)" : theme.muted,
-                fontSize: 14,
-                fontWeight: 850,
-              }}
-            >
-              Feature screen {index + 1} / 2
-            </div>
+
           </div>
         </div>
         <h2
@@ -1207,6 +1199,59 @@ function sleep(ms: number) {
 function exportFilename(index: number, slide: { id: string }, locale: Locale, w: number, h: number) {
   const slug = slide.id.replace(/^\d+-/, "");
   return `${String(index + 1).padStart(2, "0")}-${slug}-${locale}-${w}x${h}.png`;
+}
+
+function PreviewScaler({
+  nativeW,
+  nativeH,
+  className,
+  children,
+}: {
+  nativeW: number;
+  nativeH: number;
+  className: string;
+  children: React.ReactNode;
+}) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0.25);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      if (entry) setScale(entry.contentRect.width / nativeW);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [nativeW]);
+
+  return (
+    <div
+      ref={containerRef}
+      style={{
+        width: "100%",
+        aspectRatio: `${nativeW}/${nativeH}`,
+        overflow: "hidden",
+        position: "relative",
+      }}
+    >
+      <div
+        className={className}
+        style={{
+          position: "absolute",
+          left: 0,
+          top: 0,
+          width: nativeW,
+          height: nativeH,
+          transformOrigin: "top left",
+          transform: `scale(${scale})`,
+        }}
+      >
+        {children}
+      </div>
+    </div>
+  );
 }
 
 export default function ScreenshotsPage() {
@@ -1516,36 +1561,17 @@ export default function ScreenshotsPage() {
                 cursor: exporting ? "wait" : "pointer",
               }}
             >
-              <div
-                style={{
-                  width: "100%",
-                  aspectRatio: `${currentW}/${currentH}`,
-                  overflow: "hidden",
-                  position: "relative",
-                }}
+              <PreviewScaler
+                nativeW={currentW}
+                nativeH={currentH}
+                className={activeTab === "screenshots" ? "scaled-slide" : "scaled-feature"}
               >
-                <div
-                  style={{
-                    position: "absolute",
-                    left: 0,
-                    top: 0,
-                    width: currentW,
-                    height: currentH,
-                    transform:
-                      activeTab === "screenshots"
-                        ? "scale(0.25)"
-                        : "scale(calc((100vw - 56px) / 1024))",
-                    transformOrigin: "top left",
-                  }}
-                  className={activeTab === "screenshots" ? "scaled-slide" : "scaled-feature"}
-                >
-                  {activeTab === "screenshots" ? (
-                    <SlideCanvas slide={slide as Slide} index={index} />
-                  ) : (
-                    <FeatureCanvas slide={slide as FeatureSlide} index={index} />
-                  )}
-                </div>
-              </div>
+                {activeTab === "screenshots" ? (
+                  <SlideCanvas slide={slide as Slide} index={index} />
+                ) : (
+                  <FeatureCanvas slide={slide as FeatureSlide} index={index} />
+                )}
+              </PreviewScaler>
             </button>
             <div
               style={{
@@ -1584,32 +1610,7 @@ export default function ScreenshotsPage() {
         ))}
       </section>
 
-      <style jsx global>{`
-        @media (min-width: 420px) {
-          .scaled-slide {
-            transform: scale(0.25) !important;
-          }
-          .scaled-feature {
-            transform: scale(0.32) !important;
-          }
-        }
-        @media (min-width: 760px) {
-          .scaled-slide {
-            transform: scale(0.29) !important;
-          }
-          .scaled-feature {
-            transform: scale(0.42) !important;
-          }
-        }
-        @media (min-width: 1180px) {
-          .scaled-slide {
-            transform: scale(0.31) !important;
-          }
-          .scaled-feature {
-            transform: scale(0.42) !important;
-          }
-        }
-      `}</style>
+
     </main>
   );
 }
