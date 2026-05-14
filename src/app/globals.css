@@ -1,14 +1,14 @@
-@import "tailwindcss";
-
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-html,
 body {
-  margin: 0;
-  min-height: 100%;
-  background: #eef2f7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 button,
@@ -16,8 +16,65 @@ select {
   font: inherit;
 }
 
-button:focus-visible,
-select:focus-visible {
-  outline: 2px solid #15c784;
-  outline-offset: 2px;
+.screenshot-tab,
+.screenshot-select,
+.screenshot-export {
+  outline: none;
+}
+
+.screenshot-tab:focus-visible,
+.screenshot-select:focus-visible,
+.screenshot-export:focus-visible {
+  box-shadow: 0 0 0 2px #0d0e1a, 0 0 0 5px #c4b5fd;
+}
+
+@media (max-width: 640px) {
+  .screenshot-toolbar {
+    align-items: stretch !important;
+    flex-direction: column;
+  }
+
+  .screenshot-toolbar-main {
+    padding: 10px 12px !important;
+  }
+
+  .screenshot-toolbar-main,
+  .screenshot-tabs {
+    scrollbar-width: none;
+  }
+
+  .screenshot-toolbar-main::-webkit-scrollbar,
+  .screenshot-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .screenshot-tab,
+  .screenshot-select,
+  .screenshot-export {
+    min-height: 44px;
+  }
+
+  .screenshot-tab {
+    padding: 0 16px !important;
+  }
+
+  .screenshot-select {
+    padding: 0 12px !important;
+  }
+
+  .screenshot-export-wrap {
+    border-left: none !important;
+    border-top: 1px solid rgba(139, 92, 246, 0.2);
+    padding: 8px 12px 10px !important;
+  }
+
+  .screenshot-export {
+    width: 100%;
+  }
+
+  .screenshot-grid {
+    grid-template-columns: 1fr !important;
+    padding: 16px !important;
+    max-width: 430px !important;
+  }
 }

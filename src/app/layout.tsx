@@ -1,21 +1,26 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Outfit } from "next/font/google";
 import "./globals.css";
+import type { Metadata } from "next";
 
-const inter = Inter({
+const outfit = Outfit({
   subsets: ["latin"],
+  weight: ["500", "700", "800"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Files Recovery Store Screenshot Generator",
-  description: "Google Play screenshot generator for Files Recovery.",
+  title: "File Recovery 2026 — Screenshot Generator",
+  description: "Google Play Store screenshot generator for File Recovery 2026 Android app",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en">
-      <body className={inter.className}>{children}</body>
+      <body className={outfit.className}>{children}</body>
     </html>
   );
 }
